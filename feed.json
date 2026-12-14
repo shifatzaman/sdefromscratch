@@ -12,16 +12,16 @@
         {
             "id": "https://shifatzaman.github.io/sdefromscratch/developer-mind-maps/",
             "url": "https://shifatzaman.github.io/sdefromscratch/developer-mind-maps/",
-            "title": "Developer Mind Maps",
-            "summary": "This doc should be a simple mind map to use for design and development of any web/cloud/gen AI based application",
-            "content_html": "<p>This doc should be a simple mind map to use for design and development of any web/cloud/gen AI based application</p>",
+            "title": "Networking Basics",
+            "summary": "This part should cover the basics of networking that every developer should know.",
+            "content_html": "<p>This part should cover the basics of networking that every developer should know.</p>\n<p> </p>\n<p> </p>\n<p> </p>",
             "author": {
                 "name": "Shifat Zaman"
             },
             "tags": [
             ],
             "date_published": "2026-12-14T15:26:23+00:00",
-            "date_modified": "2026-12-14T18:17:55+00:00"
+            "date_modified": "2026-12-14T19:42:13+00:00"
         }
     ]
 }

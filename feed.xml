@@ -3,14 +3,14 @@
     <title>ShifatzLearning</title>
     <link href="https://shifatzaman.github.io/sdefromscratch/feed.xml" rel="self" />
     <link href="https://shifatzaman.github.io/sdefromscratch" />
-    <updated>2026-12-14T18:17:55+00:00</updated>
+    <updated>2026-12-14T19:42:13+00:00</updated>
     <author>
         <name>Shifat Zaman</name>
     </author>
     <id>https://shifatzaman.github.io/sdefromscratch</id>
 
     <entry>
-        <title>Developer Mind Maps</title>
+        <title>Networking Basics</title>
         <author>
             <name>Shifat Zaman</name>
         </author>
@@ -20,12 +20,15 @@
         <updated>2026-12-14T15:26:23+00:00</updated>
             <summary type="html">
                 <![CDATA[
-                    This doc should be a simple mind map to use for design and development of any web/cloud/gen AI based application
+                    This part should cover the basics of networking that every developer should know.
                 ]]>
             </summary>
         <content type="html">
             <![CDATA[
-                <p>This doc should be a simple mind map to use for design and development of any web/cloud/gen AI based application</p>
+                <p>This part should cover the basics of networking that every developer should know.</p>
+<p> </p>
+<p> </p>
+<p> </p>
             ]]>
         </content>
     </entry>
