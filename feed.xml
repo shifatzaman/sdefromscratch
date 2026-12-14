@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/">
+    <title>ShifatzLearning</title>
+    <link href="https://shifatzaman.github.io/sdefromscratch/feed.xml" rel="self" />
+    <link href="https://shifatzaman.github.io/sdefromscratch" />
+    <updated>2026-12-14T18:16:36+00:00</updated>
+    <author>
+        <name>Shifat Zaman</name>
+    </author>
+    <id>https://shifatzaman.github.io/sdefromscratch</id>
+
+    <entry>
+        <title>Developer Mind Maps</title>
+        <author>
+            <name>Shifat Zaman</name>
+        </author>
+        <link href="https://shifatzaman.github.io/sdefromscratch/developer-mind-maps/"/>
+        <id>https://shifatzaman.github.io/sdefromscratch/developer-mind-maps/</id>
+
+        <updated>2026-12-14T15:26:23+00:00</updated>
+            <summary type="html">
+                <![CDATA[
+                    This doc should be a simple mind map to use for design and development of any web/cloud/gen AI based application
+                ]]>
+            </summary>
+        <content type="html">
+            <![CDATA[
+                <p>This doc should be a simple mind map to use for design and development of any web/cloud/gen AI based application</p>
+            ]]>
+        </content>
+    </entry>
+</feed>

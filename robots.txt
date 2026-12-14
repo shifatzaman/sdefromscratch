@@ -1,0 +1,3 @@
+User-agent: *
+Disallow:
+Sitemap: https://shifatzaman.github.io/sdefromscratch/sitemap.xml

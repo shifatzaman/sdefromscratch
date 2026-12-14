@@ -1,0 +1,27 @@
+{
+    "version": "https://jsonfeed.org/version/1",
+    "title": "ShifatzLearning",
+    "description": "",
+    "home_page_url": "https://shifatzaman.github.io/sdefromscratch",
+    "feed_url": "https://shifatzaman.github.io/sdefromscratch/feed.json",
+    "user_comment": "",
+    "author": {
+        "name": "Shifat Zaman"
+    },
+    "items": [
+        {
+            "id": "https://shifatzaman.github.io/sdefromscratch/developer-mind-maps/",
+            "url": "https://shifatzaman.github.io/sdefromscratch/developer-mind-maps/",
+            "title": "Developer Mind Maps",
+            "summary": "This doc should be a simple mind map to use for design and development of any web/cloud/gen AI based application",
+            "content_html": "<p>This doc should be a simple mind map to use for design and development of any web/cloud/gen AI based application</p>",
+            "author": {
+                "name": "Shifat Zaman"
+            },
+            "tags": [
+            ],
+            "date_published": "2026-12-14T15:26:23+00:00",
+            "date_modified": "2026-12-14T18:16:36+00:00"
+        }
+    ]
+}
