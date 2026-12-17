@@ -3,7 +3,7 @@
     <title>ShifatzLearning</title>
     <link href="https://shifatzaman.github.io/sdefromscratch/feed.xml" rel="self" />
     <link href="https://shifatzaman.github.io/sdefromscratch" />
-    <updated>2026-12-14T19:42:13+00:00</updated>
+    <updated>2026-12-17T00:52:27+00:00</updated>
     <author>
         <name>Shifat Zaman</name>
     </author>
@@ -20,12 +20,118 @@
         <updated>2026-12-14T15:26:23+00:00</updated>
             <summary type="html">
                 <![CDATA[
-                    This part should cover the basics of networking that every developer should know.
+                    This part should cover the basics of networking that every developer should know. First, what is internet - it's a collection of devices connected through shared rules/protocols and physical links such as fibre optics, wires, routers etc. Let's consider client server model to describe how&hellip;
                 ]]>
             </summary>
         <content type="html">
             <![CDATA[
                 <p>This part should cover the basics of networking that every developer should know.</p>
+<p> </p>
+<h2><strong><span style="text-decoration: underline;">What is internet</span></strong></h2>
+<p class="align-left">First, what is internet - it's a collection of devices connected through shared rules/protocols and physical links such as fibre optics, wires, routers etc.</p>
+<p>Let's consider client server model to describe how it works from a mid-high level view. Client in this scenario is our device (mobile/laptop for example) that's requesting some kind of data/service. This request happens whenever we log into a mobile app, browse a website. The server on the other hand is what stores those data/services and is <strong>'always on</strong>' to respond to our requests. In internet, both client and servers are devices connected through links. Each device in internet has 2 different address - a physical address (MAC address) which is static and a virtual address (ip address) that's assigned to the device by the router/isp. </p>
+<p> </p>
+<h2><strong><span style="text-decoration: underline;">What is Web</span></strong></h2>
+<p>The web is one thing that runs on top of the internet. Websites, browsers, links, HTML, CSS, JavaScript, and web APIs are part of the web. Other things also use the internet: email, video calls, online games, messaging apps, file sharing, and software updates.</p>
+<h2><strong><span style="text-decoration: underline;">What is the data</span></strong></h2>
+<p>In the most basic form, each request is a stream of bits (1s and 0s) divided into small packets. Internet protocols (explained later) are responsible for encoding our request to bits (<strong>ASCII or UTF-8</strong>). Wireless devices use the embedded chip to convert this bits to radiowave signals which is then again translated into bits by the router or local cell tower. Then the next part of transmission can be happened through electric signals/copper wires or fibre optic cables (faster and used for longer continental communication) - in both cases the stream of bits are transferred into signals. Thus when server responds, it comes back in the same way to us and then translated into something that we understand.</p>
+<p> </p>
+<h2><strong><span style="text-decoration: underline;">How does the routing happen</span></strong></h2>
+<p>Three addressing concepts -</p>
+<p><strong>Mac address</strong>: Physical and constant address of a device</p>
+<p><strong>Ip address</strong>: Virtual address of a device assigned to it by the router</p>
+<p><strong>Port</strong>: A specific address inside a device/ a unique number that directly transfers traffic in/out of a app/service running inside the device</p>
+<p>From the basic, when we type a website url or want to get something from a website url, a fast<strong> DNS (Domain Name Service) </strong>lookup actually finds the address of the url. It's not very user friendly to type in the numbered ip address everytime we want to request something, so a URL is a more of a mapped user friendly alternative. And DNS is what mainly stores the mapping between a URL and a IP address.</p>
+<p>When a device is connected to the wireless network, the router assigns/'leases' a private ip address to the device and store it in dhcp table.</p>
+<p>Each request sent over internet contains the destination address, return address in the header.</p>
+<p>When we request a service through a specific port, router stores the private address and port of our device and maps to the service we are requesting and stores it in NAT (<strong>Network address translation) </strong>table. Then it rewrites the header, adds the router's public address as the sender address, adds an available port to it. So, anything outside the local network/router sees the request coming from the router's public address and it's port so that the server itself knows that it has to return the data to the router's address and port.</p>
+<p><strong>Why is necessary?</strong> - our device's local addresses are not known to the public internet, only wifi router knows it</p>
+<p><strong>Why assign the port?</strong> - because 2 separate mobile devices can be accessing the same web/app service using the same port number, to avoid collission router assigns it's own port from its over 65k ports.</p>
+<p>Interesting factor is, between wifi and the device - data is transmitted using radio waves and it requires the device's mac address. So, the router also remember the mac address of the device in a cache called <strong>Address Resolution Protocol (ARP)</strong>.</p>
+<p>So, when the response comes back from server, it first looks at the NAT to figure out the private address and port of the device that originally requested. Then it checks if the mac address is stored in ARP cache, otherwise it just broadcasts to know the mac address. Once the mac address is retrieved, it forwards the response to the mac address and port</p>
+<p> </p>
+<h2><span style="text-decoration: underline;">The Communication and the Layers</span></h2>
+<p>The OSI (Open Source Interconnection) model is a coneptual framework that standardizes how network communication works. Instead of one monolithic way of exchanging data, it breaks down the communication into seven layers with each layer adding a wrapper and just passing the data to the layer above or below it - </p>
+<p>Layer 7: Application Layer: Responsible for providing network service directly to the application. Example: HTTP, WebRTC etc</p>
+<p>Layer 6 Presentation Layer: Responsible for encrypting/decrypting or compressing/decompressing data and making sure the data is in a readable format. Example - TLS/SSL, JPEG, UTF-8, Gzip</p>
+<p>Layer 5 Session Layer : Responsible for opening, closing and maintaing connections between apps. Example: NetBIOS, RPC, SQL sessions</p>
+<p>Layer 4 Transport Layer: Responsible for end to end delivery, segmentation, flow control and recovery/error handling of data. Unit is Segment/datagram. Example: TCP/UDP</p>
+<p>Layer 3 Network Layer: Responsible for delivery of data to its destination in packets based on the logical address. Example: IP </p>
+<p>Layer 2 Data link layer: Wraps the bits into frames and adds the physical/mac address of the next hop.</p>
+<p>Layer 1: Physical Layer: Transmits raw bits over a physical medial. Example - Fibre optic, copper wires, radio signals</p>
+<p> </p>
+<p>Example - A simple web request</p>
+<p>When we type a URL in our browser following steps happen - </p>
+<p>1. DNS Resolution (already discussed)</p>
+<p>2. TCP Connection (3 way handshake) - SYN (sync packet request from sender), SYN-ACK (server responding to the SYN) and then finally ACK from the sender to establish connection. If it's using HTTPs then it will require an additional TLS connection establishment.</p>
+<p>3. HTTP Request: HTTP call to the server</p>
+<p>4. HTTP Response: Server executes the request and sends a response.</p>
+<p>5. Termination: 4 way hanshake - FIN, ACK (2 way from sender and server)</p>
+<p> </p>
+<p>As application developers or from system design - we are more interested in Application layer, Network Layer and Transport Layer</p>
+<h3>Network Layer</h3>
+<p> </p>
+<p>We already discussed this previously specially regarding how requests reach destination. RIR (Regional Internet Registry) assigns public ip address to devices so that devices can communicate between each other</p>
+<p> </p>
+<h3>Transport Layer</h3>
+<p>Protocols - TCP, UDP and QUIC </p>
+<p><strong>TCP: Transmission Control Protocol</strong> - a reliable protocol that ensures data is transferred without loss and in order and without causing congestion or memory buffer overwhelming in receiver</p>
+<p><em><strong>How does it ensure ordering and no loss- </strong></em></p>
+<p>1. TCP adds a Sequence number to each packet. One way to ensure ordering and no packet loss is a ACK from server - where server mainly Acknowledges that it has received packets up to a certain bit and which packet its expecting next. To exmplain it-  first, TCP connection is set at the start of the http request. Then client starts sending packets with Sequence number very quickly, and server responds with ACK in a cummilative way instead of sending ACK for each packet (which would be very slow). It ACKs with the next sequence number. For example lets think of packets of 1000 bits. So, after receiving 2 packets for example it ACKs with Sequence number 2001 saying it received upto 2000 bits</p>
+<p>2. In case a packet gets lost - the receiver ACKs requesting that packet. Sender's side depends on 3 consecutive similar ACKs from server or a certain timeout (whichever happens first) to determine that the packet went missing so it retransmits the packet.</p>
+<p>3. Additionally, TCP headers include a checksome - so if the data is tempered on the way, the checksum validation fails and data needs retransmission.</p>
+<p> </p>
+<p><em><strong>How does it ensure that slow receiver does not get overwhelmed/clogged - </strong></em></p>
+<p>1. TCP packets contain a window size telling the sender how much free space is left in receivers end. So depending on that it can slow down. Moreover, it monitors packet losses in the later hops so that it can slow down and let the hops recover from clogging.</p>
+<p><strong><em>When do we need TCP</em></strong></p>
+<p>When ordering and no-loss is more important than fast delivery. Mainly where data integrity is critical</p>
+<p>TCP's handhakes create an additional overhead so it comes with a bottleneck. So, where ordering and no-loss can be sacrificed, but fast delivery is more important - UDP should be considered</p>
+<p> </p>
+<p> </p>
+<p><strong>UDP: User Datagram Protocol - </strong>A connection protocol that ensures faster delivery of packets without guaranteeing no-loss of packets and ordering. It has a 8 byte header which includes source, destination ports, checksum and length mainly. Cheksum is also optional here. No handshakes required (data is sent from the fast packet) for opening or closing connection. If upper layers like TLS needs handshaking they do it on their own, so UDP is faster</p>
+<p><strong><em>When do we need UDP</em></strong></p>
+<p>When ordering or no-loss is not mandatory, but fast delivery is important. For example, video conference, streaming, onlin gaming - where fast delivery is important, but if a packet goes missing it'll just be a slight glitch and wont be worth it to wait for retransmission of that packet as there is no point in doing that.</p>
+<p>Note: Browsers don't have widespread support for UDP yet outside of WebRTC (we'll get into it). If you're thinking about a design which could use UDP (like the spamming of hearts and reactions in FB live comments, think about what you'll do for your browser-based users. It might be that your app-based users get a real-time UDP stream of reactions while browser-based users a slower, batched HTTP stream which you spread out over time in the UI.</p>
+<p> </p>
+<p> </p>
+<h3>Application Layer</h3>
+<p>Layers beneath it are processed in OS karnel so as developers we can't modify those layers. But Application Layer - we have more control over it.</p>
+<p><em><strong>HTTP - HyperText Transfer Protocol </strong></em></p>
+<p>Request response protocol - stateless means every request is independent.</p>
+<p>Request methods </p>
+<p>GET -  Requst data from server</p>
+<p>POST - Send data to server</p>
+<p>PUT - Update data in server</p>
+<p>PATCH - Partially update a resource</p>
+<p>DELETE - Delete data in server</p>
+<p>Response Codes</p>
+<p>200: OK, 201: Created new resource, 301: Moved temp, 302: Moved permanently, 401: Unauthenticated, 403: Unauthorized/forbidden, 404: Not found 429: too many reqs, 500: server side error, 502: bad gateway (error response from upstream)</p>
+<p>HTTPS adds a security layer (TLS/SSL) to encrypt communications, protecting against eavesdropping and man-in-the-middle attacks</p>
+<p>How HTTPs works - </p>
+<p>1. Client sets up TCP connection </p>
+<p>2. Clients sends clienthello message notifying the server the TLS version it supports, the encryption algo it supports and random number</p>
+<p>3. The server responds choosing the algo along with it's own random number and SSL certificate which includes the public key and digital signby a trusted <strong data-path-to-node="10,2,0" data-index-in-node="243">Certificate Authority (CA)</strong></p>
+<p>4. Browser checks the certificate against the list of trusted CAs built into your operating system/browser</p>
+<p>5. Both side computes a symmetric encryption session key using the server's public key and the handshake is down. This key from now on is used from encryption throughout the session</p>
+<p> </p>
+<h3>How to use HTTP to build APIs</h3>
+<p> </p>
+<p><em><strong>REST  (Representational State Transfer Application Programming Interface)</strong></em></p>
+<p>REST executes over HTTP, typically using JSON as a format to transport request payloads. A typical REST API request looks like</p>
+<p>GET /users/{id} -&gt; User</p>
+<p>Should be default</p>
+<p> </p>
+<p><em><strong>GraphQL (Flexible Data Fetching)</strong></em></p>
+<p>Required for clients/frontend teams needing flexible queries to execute and iterate first. Instead of building separate APIs for different usecases, GraphQL allows client teams to handle queries as needed per the usecase. Security is handled at the API side - like limiting how much depth the query can go or at resolver level to decide if the query is permitted to be executed by the logged in User</p>
+<p> </p>
+<p><em><strong>gRPC (Remote Procedure Call)</strong></em></p>
+<p>Instead of JSON, gRPC uses protocol buffers (encoded binary) - which makes it faster specially for large payloads.</p>
+<p>gRPC is faster than REST - but it's more preferable to be used in microservice architecture for calling internal services rather than using it in client facing services as we are not sure whether client has the required tooling to process the response. Where high throughput and faster communication is more important gRPC is preferred. </p>
+<p>For client facing APIs where it's much simpler to handle JSON, REST is preferred.</p>
+<p> </p>
+<p> </p>
+<p>Server Side Events - Coming</p>
+<p> </p>
 <p> </p>
 <p> </p>
 <p> </p>
